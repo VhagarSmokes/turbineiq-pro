@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurbineIQ Pro • Gas turbine emissions</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="thermo.css"><link rel="stylesheet" href="twin.css"><link rel="stylesheet" href="analysis.css"><link rel="stylesheet" href="plus.css"></head>
+<body>
+<header><div class="wrap mast">
+<a class="brand" href="#overview"><svg id="rotor" width="35" height="35" viewBox="-20 -20 40 40" aria-hidden="true"></svg>TurbineIQ<span>PRO</span></a>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#twin">3D turbine</a><a href="#lab">Scenario lab</a><button onclick="toolsOpen()" id="toolbox">All tools</button></nav><div class="row actions"><button class="icon" title="Quick guide" aria-label="Quick guide" data-icon="help" onclick="$('guide').showModal()"></button><button onclick="location.hash='summary'" data-icon="export">Reports</button></div>
+</div></header>
+<main class="wrap">
+<div id="crumbs"></div><div id="pending">Loading the recorded cases…</div>
+<section id="overview" hidden>
+<div class="hero">
+<img class="art" src="assets/turbine.webp" alt="Illustrative cutaway of a gas turbine">
+<div class="lead">
+<div class="kicker"><i></i> GAS TURBINE &nbsp; / &nbsp; EMISSIONS ANALYSIS</div>
+<h1>Gas turbine emissions</h1>
+<p>See how closely a model predicts two exhaust gases from nine sensor readings. Then change a reading to test your own scenario.</p>
+<div class="row"><a href="#lab" class="primary" data-icon="arrow">Try a scenario</a><button class="quiet" onclick="$('guide').showModal()" data-icon="book">How it works</button></div>
+</div>
+</div>
+<div class="stageGrid" id="stageGrid"></div><div class="sectionTitle">
+<div><h2>Predicted vs. measured</h2><p>Select a point or choose a case. A flag means at least one detector found an unusual pattern.</p></div>
+<div class="row selector"><button class="icon" data-icon="left" aria-label="Previous case" onclick="pick(idx-1)"></button><select id="cases" aria-label="Recorded case" onchange="pick(+this.value)"></select><button class="icon" data-icon="right" aria-label="Next case" onclick="pick(idx+1)"></button></div>
+</div>
+<div class="cols" id="charts"></div>
+<div id="recap" class="recap" aria-live="polite"></div>
+<div class="sectionTitle"><div><h2>What shaped the prediction?</h2><p>These inputs had the biggest effect on each estimate in this case.</p></div><span id="flag"></span></div>
+<div class="cols" id="why"></div>
+<p class="note">SHAP values explain how a model moves from its baseline to an estimate. They don’t establish what caused the emissions. An unusual sensor pattern alone cannot diagnose a fault.</p>
+<details><summary>View all nine recorded sensor readings</summary><div id="readings" class="tiles"></div></details>
+</section>
+<section id="lab" hidden>
+<div class="pageTitle"><div class="kicker">WHAT-IF ANALYSIS</div><h1>Scenario lab</h1><p id="scenarioIntro"></p></div>
+<div class="labgrid">
+<article>
+<div class="line"><h2>Operating conditions</h2><button data-icon="reset" onclick="resetLab()">Reset inputs</button></div>
+<p>Move a slider or type a value. The estimates update immediately.</p>
+<div class="row saveBar"><button onclick="storeCase()">Save locally</button><button onclick="undoCase()">Undo edit</button><a class="back" href="#compare">Compare saved</a></div><small id="savedMsg"></small><div id="fields"></div>
+</article>
+<div class="stack">
+<article><h2>Estimated emissions</h2><p>Compare your scenario with the original model estimates.</p>
+<div id="results" aria-live="polite"></div><div id="notice"></div>
+<div class="row labactions"><button onclick="downloadCSV()" data-icon="export" id="csv">Export CSV</button><button onclick="saveRun()" hidden id="save">Save run</button></div><small id="receipt"></small>
+</article>
+<article><h2>Energy economics</h2><p>What would the selected electricity output earn?</p>
+<div class="rates"><label>Tariff · ₹/kWh<input id="price" type="number" min="0" step=".1" value="5" oninput="update()"></label><label>Variable cost · ₹/kWh<input id="cost" type="number" min="0" step=".1" value="3.5" oninput="update()"></label></div>
+<div id="money"></div><small>Illustrative rates. Contribution margin excludes fixed costs, taxes and emissions charges.</small>
+</article>
+<a href="#overview" class="back">← Return to recorded cases</a>
+</div></div>
+</section>
+<section id="report" hidden>
+<div class="pageTitle"><div class="kicker">MODEL VALIDATION &nbsp; / &nbsp; 2015</div><h1>How accurate is the model?</h1><p>We trained on 2011–2014 data, then tested on 2015 data held out from training. The project has already examined these results.</p></div>
+<div id="stats" class="tiles"></div>
+<article><h2>Which model made smaller errors?</h2><p>The dashboard uses XGBoost for both gases. The simpler linear model performed better for nitrogen oxides.</p>
+<div id="comparison" class="cols"></div>
+<details><summary>Full error metrics and definitions</summary><div class="tablewrap"><table id="scores"></table></div><p>MAE is the average absolute error. RMSE gives more weight to large misses. Both use mg/m³ and lower is better. R² compares squared error to predicting the test mean. Higher is better and 1 is perfect.</p></details>
+</article>
+<article><h2>Which readings move together?</h2><p>Pearson correlations across all years range from −1 to +1. Negative values indicate opposite movement. A correlation alone cannot prove cause and effect.</p><table id="corr"></table></article>
+<article><h2>How the study works</h2>
+<p>We combined five annual files, removed incomplete and duplicate rows, and calculated temperature drop from turbine inlet and outlet temperatures. This adds a tenth model input. Without fuel consumption, we can’t calculate thermal efficiency.</p>
+<p>Isolation Forest learned sensor patterns from training data with a 2% contamination setting. The overview includes the first 25 flagged and 75 unflagged records in source order. These examples overrepresent unusual readings. The metrics above cover the entire test year.</p>
+<p>The CO model reduced average error relative to linear regression. Both NOx models have limited explanatory power on 2015 data. Avoid using these results for operating decisions or compliance.</p></article>
+</section>
+<section id="engineering" hidden>
+<div class="pageTitle"><div class="kicker">ENGINEERING NOTES &nbsp; / &nbsp; COMBUSTION</div>
+<h1>Why do emissions change?</h1>
+<p>Compare the physics of combustion with what one plant actually recorded. They answer different questions.</p></div>
+<div class="cols">
+<article><div class="row"><span class="code">CO</span><h3>Carbon monoxide</h3></div>
+<p>When carbon in the fuel fails to oxidize completely, CO can leave through the exhaust. At low load, cooler combustion can leave more CO in the exhaust.</p>
+</article>
+<article><div class="row"><span class="code blue">NOx</span><h3>Nitrogen oxides</h3></div>
+<p>Very hot flame regions help nitrogen in the air react with oxygen. Limiting peak flame temperature can reduce this thermal NOx pathway. Fuel composition can also matter.</p>
+</article>
+</div>
+<article style="margin-top:20px">
+<div class="line"><h2>What the plant recorded in 2015</h2><select id="gas" aria-label="Select gas" onchange="bands()"><option>CO</option><option value="NOX">NOx</option></select></div>
+<p>We grouped all 7,384 readings by turbine inlet temperature. Each bar shows the group’s average measured concentration in mg/m³.</p>
+<div id="bins"></div>
+<div class="explainer" id="insight"></div>
+<p>Inlet temperature and peak flame temperature describe different parts of the turbine. Changes in load, air conditions and combustion controls can occur together. These groups cannot isolate a temperature effect.</p>
+</article>
+<article class="swirl">
+<div class="line"><h2>What changes when air swirls?</h2><span class="unit">Concept model</span></div>
+<p>Trace an idealized air path through a cylindrical chamber. Move the slider to add rotation while keeping forward speed and radius fixed.</p>
+<svg viewBox="0 0 680 208" role="img" aria-label="Idealized helical airflow in a cylindrical chamber, viewed from the side and end">
+<defs><linearGradient id="tube" x2="0" y2="1"><stop stop-color="#405269"/><stop offset=".52" stop-color="#182737"/><stop offset="1" stop-color="#344359"/></linearGradient></defs>
+<path d="M45 34H436A20 65 0 0 1 436 164H45Z" fill="url(#tube)" stroke="#667988"/>
+<ellipse cx="45" cy="99" rx="20" ry="65" fill="#0d1521" stroke="#667988"/>
+<path d="M45 99H455" stroke="#c0c7ce" stroke-dasharray="5 5"/>
+<circle cx="575" cy="99" r="65" fill="#0d1521" stroke="#667988"/>
+<circle cx="575" cy="99" r="43" fill="none" stroke="#607487" stroke-dasharray="4 4"/>
+<path id="pathSide" fill="none" stroke="#ff904f" stroke-width="3"/>
+<path id="pathEnd" fill="none" stroke="#ff904f" stroke-width="3"/>
+<circle id="sideDot" r="5" fill="#fff"/><circle id="endDot" r="5" fill="#fff"/>
+<g fill="#b7c9dc" font-size="15" text-anchor="middle"><text x="240" y="193">Side view · flow to the right</text><text x="575" y="193">End view</text></g>
+</svg>
+<label for="rotation">Tangential speed ÷ forward speed</label>
+<input id="rotation" type="range" min="0" max="2" step=".01" value="1" oninput="flow()">
+<div class="line"><small>0 · Straight</small><small>2 · More rotation</small></div>
+<div class="tiles" id="flowValues"></div>
+<p id="flowNote"></p>
+<details><summary>How this illustration works</summary><p>Assume a fixed radius of 0.10 m and a chamber length of 0.90 m. For speed ratio q, the turns equal 0.90 q / (2π × 0.10). The path length is 0.90 √(1 + q²) metres. At fixed forward speed, transit time is unchanged, even though the path gets longer.</p>
+<p>This ratio is different from the momentum-based swirl number. Real chambers can develop recirculation and changes in mixing, residence time and local temperature. We have no measured swirl input, so this illustration does not affect the emissions predictions.</p></details>
+</article>
+<article style="margin-top:20px"><h2>Why track both gases?</h2>
+<p>Reducing hot spots can limit thermal NOx, while a flame that is too cool can leave more CO. This trade-off makes both measurements useful. Our scenario tool estimates associations. It cannot recommend a firing temperature or simulate a control system.</p>
+<p>A reading in dry parts per million at a reference oxygen level cannot be compared directly with mg/m³. Use a consistent temperature, pressure, moisture and oxygen basis.</p>
+</article>
+</section>
+<section id="twin" hidden></section><section id="thermo" hidden></section><section id="anomalies" hidden></section><section id="optimize" hidden></section><section id="explorer" hidden></section><section id="finance" hidden></section><section id="compare" hidden></section><section id="summary" hidden></section><section id="copilot" hidden></section><section id="settings" hidden></section><section id="parts" hidden></section><footer><span>Educational analysis only · Historical records, no live connection</span><span>TurbineIQ Pro · Gas turbine emissions</span></footer>
+</main>
+<dialog id="toolsMenu"><div class="line"><h2>Workspace</h2><button class="icon" data-icon="close" onclick="$('toolsMenu').close()" aria-label="Close"></button></div><input type="search" id="query" placeholder="Search tools…" aria-label="Search tools" oninput="filterTools()"><div id="toolLinks"></div></dialog><dialog id="guide"><div class="line"><h2>Start with one case</h2><button class="icon" aria-label="Close" data-icon="close" onclick="$('guide').close()"></button></div>
+<ol><li><b>Compare the numbers.</b> Each case is one recorded operating condition. The model used sensor readings to estimate carbon monoxide (CO) and nitrogen oxides (NOx). Measurements show what the plant recorded, in milligrams per cubic metre.</li>
+<li><b>Look for a miss.</b> In case 58, CO is close, but NOx is overestimated. Scroll down to see which inputs moved the predictions.</li>
+<li><b>Try a change.</b> In Scenario lab, move the electricity output slider. Watch the estimates and revenue change. The new combination is hypothetical.</li>
+<li><b>Check the model report.</b> One good prediction can be misleading. Compare two models on all 7,384 test cases.</li></ol>
+<button class="primary" onclick="pick(57);$('guide').close();location.hash='overview';window.scrollTo(0,0)">Explore case 58</button></dialog>
+<script src="studio.js"></script><script src="thermo.js"></script><script src="twin.js"></script><script src="analysis.js"></script><script src="finance.js"></script><script src="plus.js"></script><script src="boot.js"></script>
+</body></html>

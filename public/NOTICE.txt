@@ -1,0 +1,2 @@
+Gas Turbine CO and NOx Emission Data Set (2019). UCI Machine Learning Repository. https://doi.org/10.24432/C5WC95 — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Selected cases, group averages, derived features and model outputs adapted for this app.
+Inter font license in assets/inter-LICENSE.txt.

@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "TurbineIQ: Preview dashboard",
+    "type": "process",
+    "command": "python3",
+    "windows": {"command":"cmd.exe","args":["/d","/c","start-local.cmd"]},
+    "args":["preview.py"],
+    "group":{"kind":"build","isDefault":true},
+    "problemMatcher":[]
+  }]
+}

@@ -1,0 +1,9 @@
+*
+!app.py
+!test.py
+!requirements.txt
+!public/
+!backend/
+!migrations/
+**/__pycache__/
+**/*.pyc

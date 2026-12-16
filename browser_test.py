@@ -1,0 +1,48 @@
+errors=[]
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as p:
+ b=p.chromium.launch(headless=True)
+ t=b.new_page(viewport={'width':1440,'height':990})
+ t.set_default_timeout(20000)
+ t.on('pageerror',lambda e:errors.append(str(e)))
+ for link in [Path('offline.html').resolve().as_uri(),'http://127.0.0.1:8080']:
+    t.goto(link)
+    t.wait_for_selector('#charts article')
+    t.evaluate('document.fonts.ready')
+    print(t.locator('#recap').inner_text())
+    t.screenshot(path='dash.png')
+    t.pdf(path='report.pdf',format='A4',print_background=True)
+    t.get_by_text('How it works',exact=True).click()
+    t.get_by_text('Explore case 58').click()
+    t.locator('[href="#engineering"]').first.click()
+    t.locator('#rotation').fill('0')
+    assert '0.90 m' in t.locator('#flowValues').inner_text()
+    t.locator('#rotation').fill('2')
+    assert '2.01 m' in t.locator('#flowValues').inner_text()
+    t.evaluate('k=>location.hash=k','overview')
+    assert (t.evaluate("d.samples.every((x,i)=>gases.every(k=>Math.abs(predict(k,x)-d[k].pred[i])<.001))"))
+    t.select_option('#cases','99')
+    t.locator('.chart').first.click()
+    t.locator('.lead .primary').click()
+    t.wait_for_selector('#f0')
+    assert t.locator('#save').is_hidden()
+    before=t.locator('#results').inner_text()
+    t.locator('#f0').fill('-70')
+    assert 'Outside' in t.locator('#notice').inner_text()
+    t.get_by_text('Reset inputs',exact=True).click()
+    assert before==t.locator('#results').inner_text()
+    with t.expect_download() as info:t.locator('#csv').click()
+    print(info.value.suggested_filename)
+    t.locator('#price').fill('0')
+    assert '₹0' in t.locator('#money').inner_text()
+    t.set_viewport_size(dict(width=375,height=850))
+    for name in ['lab','report','engineering','overview']:
+        t.evaluate('k=>location.hash=k',name)
+        t.wait_for_selector('#'+name)
+        if name=='engineering':t.select_option('#gas','NOX')
+        assert t.evaluate('document.documentElement.scrollWidth')<=375
+        t.screenshot(path=''+name+'.png')
+    t.set_viewport_size(dict(width=1440,height=990))
+ b.close()
+assert not errors,errors

@@ -1,0 +1,1 @@
+Promise.all(['model','study'].map(key=>fetch(key+'.json').then(r=>r.json()))).then(([m,s])=>{study=s;init(m)}).catch(e=>{$('pending').textContent='Open offline.html or run preview.py. '+e.message;console.error(e)})
