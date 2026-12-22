@@ -1,5 +1,13 @@
-# Publish turbineiq-pro
+# Publish TurbineIQ
 
-The static site is ready in **public/**. For a manual static upload, select that folder with index.html at its top level. Keep nested files in place. For a Git deployment from this application root, use the included vercel.json with the Other preset and no install or build step. Confirm the output is **public**. Check that the preview includes Voice. After the production URL works, link that URL in README.md.
+The [public dashboard](https://turbineiq-mg-2a7e6.fluffypaver5.chatgpt.site) runs in the browser. The Python service is separate and stays local by default.
 
-Keep the backend, test fixtures, operator files, model-training code and local databases outside the static document root. Running the Python service locally unlocks the extra tools listed in [VOICE.md](VOICE.md). The browser demo works without a Vapi key. To call, enter a domain-restricted public key in the panel. A private key must never go into frontend source, environment variables exposed to frontend code, or Git.
+## From a clean checkout
+
+1. Run `python setup_assets.py` to download and verify the model and browser files.
+2. Run `python standalone.py` to refresh `offline.html` after changing the browser UI.
+3. For a manual static deployment, upload the contents of `public/` only. Keep the directory structure intact.
+
+For Vercel, import the repository root with the Other preset. The included configuration restores assets with Python 3 and publishes `public/`. Leave the build settings at their repository defaults.
+
+Test case 58 and the Scenario lab in a private window before sharing a new URL. For a voice call, use a domain-restricted public key and an assistant ID. See [voice setup](VOICE.md).

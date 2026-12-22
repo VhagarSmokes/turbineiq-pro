@@ -1,10 +1,10 @@
 # TurbineIQ Pro • Windows preview
 
-Extract the ZIP. Open the folder containing preview.py in VS Code. Choose Terminal → New Terminal, then run:
+The first launch needs internet access for the verified assets. Open the folder containing preview.py in VS Code. Choose Terminal → New Terminal, then run:
 
     .\start-local.cmd
 
-Or press Ctrl+Shift+B to run the included default build task. Review the task and script before running them. Python 3 serves only the public folder on your computer and opens the browser. If Python is unavailable the launcher opens offline.html. You can also double-click offline.html directly.
+Or press Ctrl+Shift+B to run the included default build task. Review the task and script before running them. Python 3 serves only the public folder on your computer and opens the browser. After setup, you can open offline.html directly without a server.
 
 ## Quick checks
 

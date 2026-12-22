@@ -21,7 +21,7 @@ Data from the [UCI Gas Turbine CO and NOx Emission Data Set](https://doi.org/10.
 
 ## Run locally
 
-Use a Python 3.12 virtual environment. From the repository root, run
+On Windows, double-click `start-api.cmd` to use Python 3.15 if installed. The automated test suite uses Python 3.12. For manual setup, activate a virtual environment. From the repository root, run
 
 ```sh
 python setup_assets.py
