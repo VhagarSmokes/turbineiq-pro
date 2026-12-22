@@ -25,7 +25,16 @@ def run():
                 assert abs(estimate - d[k]['pred'][i]) < .001
                 assert abs(estimate - d[k]['base'] - sum(d[k]['effects'][i])) < .001
         v = d['samples'][57][:9]
+        before = c.get('/monitoring').json()['window']
+        assert c.post('/score',json=v).json()['CO']==score(v)['CO']
+        assert c.get('/monitoring').json()['window']==before
+        for col,val in [(1,0),(2,101),(3,-1),(7,-1),(5,v[6]),(0,-274)]:
+            bad=v.copy()
+            bad[col]=val
+            assert c.post('/predict',json=bad).status_code==422
+        assert 'AT' in c.post('/score',json=[-70,*v[1:]]).json()['outside']
         result = c.post('/predict',json=v)
+        assert c.get('/monitoring').json()['window']==before+1
         assert result.status_code == 200, result.text
         report = result.json()
         uri = '/runs/'+str(report['id'])

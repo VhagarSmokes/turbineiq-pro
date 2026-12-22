@@ -36,6 +36,14 @@ def check(page,link,width,api=False):
  if api:
   import openpyxl
   go('lab');click('#save');t.wait_for_function("document.querySelector('#receipt').textContent.includes('Saved run')")
+  click('#historyOpen');t.fill('.runLine input','Heat study');click('.runLine button:text("Rename")')
+  t.wait_for_function("document.querySelector('.runLine input')?.defaultValue==='' && document.querySelectorAll('.runLine button')[1]?.disabled===false")
+  click('#historyPanel button:text("Close")');click('#historyOpen')
+  t.wait_for_function("document.querySelector('.runLine input')?.value==='Heat study'")
+  click('.runLine button:text("Load")');assert 'Loaded run' in txt('#receipt')
+  t.on('dialog',lambda alert:alert.accept())
+  click('#historyOpen');click('.runLine button:text("Delete")');t.wait_for_function("document.querySelector('#runStatus').textContent.includes('No runs')")
+  click('#historyPanel button:text("Close")')
   go('summary');book=openpyxl.load_workbook(io.BytesIO(download('button:has-text("Excel workbook")')))
   assert abs(book['Scenario']['B2'].value-4.52)<.01 and len(book.worksheets)==5
   print('Excel+API save PASS');return

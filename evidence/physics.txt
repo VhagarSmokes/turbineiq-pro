@@ -1,0 +1,3 @@
+Brayton checks passed
+PASS Net electric power 99.97 megawatts, fuel 6.560 kilograms per second and heat rate 11339 kilojoules per kilowatt hour. Of 331 pressure ratios, 168 meet both constraints. The best grid point for net efficiency is 18.9, with 87.71 megawatts and 33.94 percent net efficiency.
+PASS Shapley interaction symmetry, derived input, baseline and rejected combinations

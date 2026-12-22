@@ -94,12 +94,21 @@ def diagnostics(a,b,k,m,p,ids,oof):
                 histogram=dict(counts=hist.tolist(),edges=edges.tolist()),
                 humidity=checks,learning=learning,pdp=dict(name=feature,feature=xs.tolist(),values=ys))
 
-def run_target(k):
+def replay(a,k):
+    from protocol import load_protocol
+    trials = []
+    for params in load_protocol(k):
+        folds,_ = forward(xgb(**params), a, k)
+        trials.append(dict(params=params, cv=float(np.mean(folds))))
+    return min(trials, key=lambda t:t['cv'])['params'], trials
+
+
+def run_target(k, search=False):
     a,b,_=read()
     info=json.loads((OUT/'diagnostics.json').read_text())
     ids=np.array(info['selected'])-1
     candidates=methods()
-    params,trials=tune(a,k)
+    params,trials=(tune if search else replay)(a,k)
     candidates['Optuna XGB']=xgb(**params)
     cv={}
     for name,prototype in candidates.items():
@@ -137,18 +146,67 @@ def assemble():
     out=json.loads((OUT/'diagnostics.json').read_text())
     for k in TARGETS:
         out[k]=json.loads((OUT/(k+'.json')).read_text())
-    Path('public/study.json').write_text(json.dumps(out,allow_nan=False,separators=(',',':')))
+    (OUT/'study.json').write_text(json.dumps(out,allow_nan=False,separators=(',',':')))
+
+def compare(gas, results):
+    """Verify the archived validation experiment after fitting, never during selection."""
+    expected=json.loads((Path(__file__).parent/(gas+'.json')).read_text())
+    if len(results['trials'])!=len(expected['trials']) or results['winner']!=expected['winner']:
+        raise RuntimeError(f'{gas} winner or trial count changed')
+    for row,ref in zip(results['trials'], expected['trials']):
+        if row['params']!=ref['params'] or not np.isclose(row['cv'],ref['cv'],rtol=0,atol=1e-6):
+            raise RuntimeError(f'{gas} trial mismatch')
+    lookup={row['name']:row for row in results['models']}
+    for ref in expected['models']:
+        for key in ('cv','mae','rmse','r2'):
+            if not np.isclose(ref[key],lookup[ref['name']][key],rtol=1e-5,atol=1e-6):
+                raise RuntimeError(f"{gas} {ref['name']} {key} drifted")
+    return {'gas':gas,'matched_trials':len(results['trials']),'winner':results['winner'],
+            'matched_models':len(lookup)}
+
+
+def main():
+    import argparse,hashlib,platform
+    from importlib.metadata import version
+    from datetime import datetime,timezone
+    from protocol import SCHEDULE_SHA
+    global OUT
+    parser=argparse.ArgumentParser(description='Reproduce locked trials or run a separate exploratory search.')
+    parser.add_argument('--search',action='store_true',help='Use fresh Optuna proposals, never overwrite the reference study.')
+    opts=parser.parse_args()
+    a,b,audit=read()
+    if audit['sha256']!=json.loads((OUT/'diagnostics.json').read_text())['sha256']:
+        raise ValueError('Unexpected research dataset')
+    mode='search' if opts.search else 'replay'
+    OUT=OUT/'runs'/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+mode)
+    OUT.mkdir(parents=True,exist_ok=False)
+    print('Study output',OUT,flush=True)
+    manifest={'mode':mode,'status':'running','python':platform.python_version(),
+              'dataset':audit['sha256'],'features':KEYS,'train_years':[2011,2012,2013,2014],
+              'test_year':2015,'schedule':None if opts.search else SCHEDULE_SHA,
+              'packages':{name:version(name) for name in ['numpy','pandas','scipy','scikit-learn','xgboost','shap','catboost','lightgbm','optuna']},
+              'reference':hashlib.sha256(Path('public/model.json').read_bytes()).hexdigest(),
+              'checks':[]}
+    def save():
+        (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2))
+    save()
+    try:
+        audit.update(anomalies(a,b))
+        (OUT/'diagnostics.json').write_text(json.dumps(audit,allow_nan=False))
+        for k in TARGETS:
+            run_target(k,opts.search)
+            if not opts.search:
+                manifest['checks'].append(compare(k,json.loads((OUT/(k+'.json')).read_text())))
+        assemble()
+        manifest['status']='complete'
+        manifest['study_sha256']=hashlib.sha256((OUT/'study.json').read_bytes()).hexdigest()
+        print('COMPLETE',manifest['checks'])
+    except BaseException:
+        manifest['status']='failed'
+        raise
+    finally:
+        save()
+
 
 if __name__=='__main__':
-    import sys
-    if len(sys.argv)>1 and sys.argv[1] in TARGETS:
-        run_target(sys.argv[1])
-    elif len(sys.argv)>1 and sys.argv[1]=='assemble':
-        assemble()
-    else:
-        a,b,out=read()
-        out.update(anomalies(a,b))
-        (OUT/'diagnostics.json').write_text(json.dumps(out,allow_nan=False))
-        for k in TARGETS:
-            run_target(k)
-        assemble()
+    main()

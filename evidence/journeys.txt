@@ -1,0 +1,5 @@
+PASS gas static 1440
+PASS gas static 375
+gas /health loopback 30 requests, concurrency 3, successes 30 median ms 9.35 p95 ms 26.11 requests/sec 251.5
+PASS gas local 1440
+PASS gas local 375

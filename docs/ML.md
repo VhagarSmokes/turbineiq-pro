@@ -52,7 +52,7 @@ The app samples the first 25 Isolation Forest flags and first 75 other cases, re
 
 ## Reproducing the evidence
 
-Use a separate Python 3.12 environment from the project root. The lightweight audit requires NumPy and pandas only. The full benchmark also needs the research dependencies and a working OpenMP runtime. For a clean rebuild, work on a copy since the benchmark rewrites the study results.
+Use a separate Python 3.12 environment from the project root. The lightweight audit requires NumPy and pandas only. The full benchmark also needs the research dependencies and a working OpenMP runtime. The default replay uses the frozen parameter schedule and writes to a new directory under research/runs. It compares candidate scores with the archive. Use --search for a separate exploration.
 
 ```powershell
 py -3.12 -m venv .research
@@ -63,6 +63,6 @@ py -3.12 -m venv .research
 .\.research\Scripts\python.exe standalone.py
 ```
 
-The checked-in reference weights are sufficient for the benchmark. To regenerate those first, run `python train.py research/uci.zip` inside the activated research environment. The study includes the existing reference XGBoost trees as a consistency check. Fixed seeds help reproduce scores, but numerical libraries and version ranges can affect results. Exact dependency versions for CatBoost, LightGBM and Optuna were not captured. The provided file lists compatible version ranges, not a complete lockfile.
+The checked-in reference weights are sufficient for the benchmark. To regenerate those first, run `python train.py research/uci.zip` inside the activated research environment. The study includes the existing reference XGBoost trees as a consistency check. Fixed seeds help reproduce scores, but numerical libraries and version ranges can affect results. The release pins the tested scientific packages in research/requirements.txt. See docs/evidence/replay.json for the resolved replay versions. Retraining the reference weights can modify served files. Do it in a disposable checkout.
 
 `research/verify.py` independently loads the raw archive, checks counts and split integrity, compares model rankings and trial selection, evaluates exported trees over all test rows, and reconciles browser predictions, measurements and sampled SHAP effects. The audit verifies stored candidate metric relations. It does not independently retrain every candidate.

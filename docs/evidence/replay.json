@@ -1,0 +1,53 @@
+{
+  "mode": "replay",
+  "status": "complete",
+  "python": "3.12.16",
+  "dataset": "55fdb1acc25f05bd9c77aac285c424e9154ffb0dbf1bbadb56b69a1142231295",
+  "features": [
+    "AT",
+    "AP",
+    "AH",
+    "AFDP",
+    "GTEP",
+    "TIT",
+    "TAT",
+    "TEY",
+    "CDP",
+    "DeltaT"
+  ],
+  "train_years": [
+    2011,
+    2012,
+    2013,
+    2014
+  ],
+  "test_year": 2015,
+  "schedule": "2d1595bd07b5dbebc0b447521a79d3d598ad242571942dc941dde83c6b0357fc",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "4.9.0"
+  },
+  "reference": "7d5d8bdc9a53e605c4a39f9e7b23319b499eef9bbb4940932ebc8e7c524b571a",
+  "checks": [
+    {
+      "gas": "CO",
+      "matched_trials": 10,
+      "winner": "Optuna XGB",
+      "matched_models": 12
+    },
+    {
+      "gas": "NOX",
+      "matched_trials": 10,
+      "winner": "Optuna XGB",
+      "matched_models": 12
+    }
+  ],
+  "study_sha256": "2b39f368b3259c5268c63ebf705f43c3799b8aef1ae0052ad06f09731092b5a4"
+}

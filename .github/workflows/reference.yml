@@ -1,0 +1,23 @@
+name: Recheck frozen emissions model
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 3 * * 1"
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python setup_assets.py
+      - run: python -m pip install -r requirements-linux.lock
+      - run: python monitor.py --output quality.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-quality
+          path: quality.json

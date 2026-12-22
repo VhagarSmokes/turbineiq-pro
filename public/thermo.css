@@ -42,3 +42,4 @@
  #thermo .tc-row{font-size:12px;padding:5px 0}
  #tc-primary,#tc-more b,#tc-more li,.tc-input label{color:#222}
 }
+#plantPanel{margin-top:20px}.powerFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin:18px 0}.powerFields label{color:var(--soft);font-size:14px}.powerFields input{width:100%;max-width:100%;margin-top:6px;padding:10px}#plantPanel .row{flex-wrap:wrap}#plantBest{color:var(--mint);font-weight:600}#plantNow .tiles{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}

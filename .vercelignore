@@ -1,0 +1,5 @@
+*
+!vercel.json
+!public/
+!public/**
+!setup_assets.py

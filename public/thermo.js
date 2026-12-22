@@ -11,11 +11,12 @@
     ['eta_t','Turbine efficiency','%',70,100,1,88]
   ];
   const base={rp:10,t1:300,t3:1400,eta_c:.84,eta_t:.88};
-  function cycle({rp,t1,t3,eta_c,eta_t}){
+  function cycle({rp,t1,t3,eta_c,eta_t},compact=false){
     if(![rp,t1,t3,eta_c,eta_t].every(Number.isFinite)||rp<=1||t1<=0||t3<=t1||Math.min(eta_c,eta_t)<=0||Math.max(eta_c,eta_t)>1)throw new RangeError('Check temperatures, pressure ratio and component efficiencies.');
     const a=rp**((gamma-1)/gamma), t2=t1*(1+(a-1)/eta_c), t4=t3*(1-eta_t*(1-1/a));
     const wc=cp*(t2-t1), wt=cp*(t3-t4), net=wt-wc, qin=cp*(t3-t2), qout=cp*(t4-t1);
     if(qin<=0)throw new RangeError('Heat input must be positive. The compressor outlet has reached the selected turbine inlet temperature.');
+    if(compact)return {rp,t1,t2,t3,t4,eta_c,eta_t,wc,wt,net,qin,qout,efficiency:net/qin,bwr:wc/wt};
     const state=(t,p)=>({t,p,v:R*t/p,s:cp*Math.log(t/t1)-R*Math.log(p/p1)});
     const states=[state(t1,p1),state(t2,p1*rp),state(t3,p1*rp),state(t4,p1)];
     // Isobars for heat transfer. Interpolate adiabatic paths in log(p), log(T).
@@ -85,7 +86,7 @@
     let m;
     try{m=cycle(args)}catch(e){invalid(e.message);return}
     if(m.net<=0){invalid('No net power output. The compressor needs '+f(m.wc)+' kJ/kg and the turbine supplies '+f(m.wt)+' kJ/kg. Try a smaller pressure ratio or higher turbine inlet temperature.');return}
-    last=m;
+    last=m;scope.updatePlant?.();
     const ideal=cycle({...args,eta_c:1,eta_t:1});
     summary='Air-standard Brayton example at a pressure ratio of '+f(m.rp)+' and turbine inlet of '+m.t3+' K. Net work '+f(m.net)+' kJ/kg. Thermal efficiency '+percent(m.efficiency)+'. Ideal benchmark '+percent(ideal.efficiency)+'.';
     el('tc-more').hidden=false;
@@ -106,7 +107,7 @@
       '<p>η = w<sub>net</sub> / q<sub>in</sub> = '+percent(m.efficiency)+' &nbsp; · &nbsp; Energy residual '+f(Math.abs(m.qin-m.qout-m.net),6)+' kJ/kg</p>';
   }
   function invalid(msg){
-    last=null;summary=msg;el('tc-more').hidden=true;el('tc-primary').innerHTML='<h3>Check the cycle</h3><p>'+msg+'</p>';
+    last=null;scope.updatePlant?.();summary=msg;el('tc-more').hidden=true;el('tc-primary').innerHTML='<h3>Check the cycle</h3><p>'+msg+'</p>';
   }
   function reset(ideal){
     for(const [k,,,,,,v] of fields){
@@ -187,5 +188,5 @@
     el('tc-clear').onclick=()=>{sliders.forEach(([k,,,,,v])=>el('tc-'+k).value=v);redraw()};
     redraw();
   }
-  scope.initThermo=function(){lab();if(!el('tc-comb'))combustion()};
+  scope.initThermo=function(){lab();scope.mountPlant?.();if(!el('tc-comb'))combustion()};
 })(typeof window!=='undefined'?window:module.exports);

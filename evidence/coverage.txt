@@ -1,0 +1,17 @@
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+app.py                  156     12    92%
+backend/__init__.py       0      0   100%
+backend/analysis.py     103      6    94%
+backend/drift.py         28      1    96%
+backend/quality.py       61      5    92%
+backend/storage.py       48      5    90%
+backend/workbook.py      48      0   100%
+browser_test.py          48     48     0%
+monitor.py               46      6    87%
+preview.py               27     27     0%
+standalone.py            17     17     0%
+test.py                  69      0   100%
+train.py                 33     33     0%
+-----------------------------------------
+TOTAL                   684    160    77%

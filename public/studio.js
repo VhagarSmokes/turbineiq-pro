@@ -38,8 +38,8 @@ function init(data){
  const [min,max]=d.bounds[i]
  return '<div class="field"><div class="line"><label for="f'+i+'">'+names[i]+' <small>('+units[i]+')</small></label><input id="f'+i+'" type="number" step="any" oninput="syncField('+i+',false)"></div><input aria-label="Adjust '+names[i]+'" type="range" min="'+min+'" max="'+max+'" step="any" id="r'+i+'" oninput="syncField('+i+',true)"><div class="line"><small>'+min+'</small><small>'+max+'</small></div></div>'
  }).join('')
- $('save').hidden=!(['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8000')
- pick(57);report();bands();flow();initThermo();initAnalysis();initPlus()
+ workspace()
+ pick(57);report();mountQuality();bands();flow();initThermo();initAnalysis();initPlus()
  $('pending').hidden=true
  window.addEventListener('hashchange',navigate)
  navigate()
@@ -97,9 +97,11 @@ function update(){
  let x=values()
  $('receipt').textContent=''
  if(valid(x))lastGood=x.slice()
- const ok=x.every(v=>Number.isFinite(v)&&Math.abs(v)<1e6)
+ const ok=valid(x)
+ $('explainEdit').disabled=!ok
+ $('editAnalysis').replaceChildren()
  $('csv').disabled=$('save').disabled=!ok
- if(!ok){$('results').textContent='Complete all nine readings using finite values below one million.';$('money').textContent=$('notice').textContent='';return}
+ if(!ok){$('results').textContent=constraint(x)||'Complete all nine readings using finite values below one million.';$('money').textContent=$('notice').textContent='';return}
  x.push(x[5]-x[6])
  const outside=x.some((v,i)=>v<d.bounds[i][0]||v>d.bounds[i][1])
  $('results').innerHTML=gases.map(k=>{

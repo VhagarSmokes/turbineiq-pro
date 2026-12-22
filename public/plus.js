@@ -17,12 +17,12 @@ function getLocal(k,f){try{return JSON.parse(localStorage.getItem('tiq-'+k))??f}
 function put(k,value){try{localStorage.setItem('tiq-'+k,JSON.stringify(value));return true}catch{return false}}
 function theme(light){document.documentElement.dataset.theme=light?'light':'dark';put('light',light)}
 function mode(advanced){document.documentElement.dataset.view=advanced?'advanced':'guided';put('advanced',advanced)}
-function valid(x){return Array.isArray(x)&&x.length===9&&x.every(v=>Number.isFinite(v)&&Math.abs(v)<1e6)}
+function valid(x){return Array.isArray(x)&&x.length===9&&!constraint(x)&&x.every(v=>Number.isFinite(v)&&Math.abs(v)<1e6)}
 function scored(x,k){return predict(k,[...x,x[5]-x[6]])}
 function stored(){const a=getLocal('cases',[]);return Array.isArray(a)?a.filter(valid).slice(0,12):[]}
 function storeCase(){
  const x=values()
- $('savedMsg').textContent=!valid(x)?'Complete the nine inputs.':put('cases',[x,...stored()].slice(0,12))?'Saved in this browser. Open Compare saved.':'Browser storage is unavailable.'
+ $('savedMsg').textContent=!valid(x)?'Check the nine readings and physical limits.':put('cases',[x,...stored()].slice(0,12))?'Saved in this browser. Open Compare saved.':'Browser storage is unavailable.'
 }
 function applyCase(x){if(!valid(x))return;rememberEdit();x.forEach((v,i)=>{$('f'+i).value=v;$('r'+i).value=v});update()}
 function undoCase(){if(!previous)return $('savedMsg').textContent='Change a reading first.';let curr=values();applyCase(previous);previous=valid(curr)?curr:null;$('savedMsg').textContent='Restored previous inputs.'}
@@ -77,7 +77,7 @@ function initPlus(){
 }
 function setupCopilot(){
  $('copilot').innerHTML=title('Offline · guided Q&A','TurbineIQ Copilot')+
- '<article><h2 id="coHeading"></h2><p>Ask about emissions, the edited scenario, unusual readings, cycle efficiency or annual margin. Answers use local calculations and keyword matching. No online AI is connected.</p><div class="row saveBar" id="prompts"></div><form id="askForm"><input id="question" type="text" maxlength="300" aria-label="Question" placeholder="Why is NOx off?" required><button class="primary">Ask</button></form><div class="explainer" aria-live="polite" id="reply">Choose a topic above or type a question.</div><div id="conversation"></div></article>'
+ '<article><h2 id="coHeading"></h2><p>Ask about emissions, the edited scenario, unusual readings, cycle efficiency or annual margin. Answers use local calculations and keyword matching. Open Voice for the optional Vapi assistant.</p><div class="row saveBar" id="prompts"></div><form id="askForm"><input id="question" type="text" maxlength="300" aria-label="Question" placeholder="Why is NOx off?" required><button class="primary">Ask</button></form><div class="explainer" aria-live="polite" id="reply">Choose a topic above or type a question.</div><div id="conversation"></div></article>'
  for(const text of ['Why this estimate?','My scenario','Unusual pattern?','Cycle efficiency','Annual margin','Best model?']){
   let b=document.createElement('button');b.textContent=text;b.onclick=()=>ask(text);$('prompts').append(b)
  }

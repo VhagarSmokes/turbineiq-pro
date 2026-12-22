@@ -1,0 +1,38 @@
+CHECK file://<build>/TurbineIQ/offline.html 1440
+Cases, scenario, save, load, undo and invalid states OK
+Finance and engineering OK
+Filters, model comparison, Pareto, CSV OK
+PASS 1440 2 PDF pages
+CHECK http://127.0.0.1:8080/ 375
+Cases, scenario, save, load, undo and invalid states OK
+Finance and engineering OK
+Filters, model comparison, Pareto, CSV OK
+PASS 375 2 PDF pages
+CHECK http://127.0.0.1:8080/ 1440
+Cases, scenario, save, load, undo and invalid states OK
+Finance and engineering OK
+Filters, model comparison, Pareto, CSV OK
+PASS 1440 2 PDF pages
+CHECK file://<build>/TurbineIQ/offline.html 375
+Cases, scenario, save, load, undo and invalid states OK
+Finance and engineering OK
+Filters, model comparison, Pareto, CSV OK
+PASS 375 2 PDF pages
+CHECK http://127.0.0.1:8000 1440
+Excel+API save PASS
+PASS file://<build>/TurbineIQ/offline.html 375 case, scenario, undo, Copilot, linked anomaly, report and navigation
+PASS http://127.0.0.1:8080/ 1440 case, scenario, undo, Copilot, linked anomaly, report and navigation
+12 stage destinations verified
+All details and WebGL fallback checked
+Persistence and 100 detector labels OK
+cut (59, 65, 658, 303)
+split (0, 34, 695, 307)
+heat (20, 87, 650, 321)
+reset (0, 34, 695, 321)
+6 selections OK
+drag (0, 18, 695, 337)
+zoom (31, 9, 574, 337)
+fullscreen OK
+play (6, 9, 692, 337)
+pause stable []
+Plotted selection, sensor shortcuts, data lookup and Copilot branches passed

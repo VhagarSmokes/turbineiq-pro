@@ -1,0 +1,50 @@
+const qualityReference={"model":"7d5d8bdc9a53e605c4a39f9e7b23319b499eef9bbb4940932ebc8e7c524b571a","batch":"9b08f35fde0d4b138232a605db4093c2b8bf9d6757e6f1fbd9534ad616c13591","rows":7384,"duplicates":0,"results":{"CO":{"n":7384,"mae":1.0424003049753787,"bias":-0.9175093285718523,"mse":2.625724491177316,"rmse":1.6204087420084219,"r2":0.47426423554510067,"p95_absolute":2.498440480326,"reference_mae":1.042400469736247,"mae_delta":-1.6476086828198788e-07,"relative_change_pct":-1.5805908870625274e-05,"state":"within rule","interval":{"calibration":2461,"test":4923,"radius":2.5783508789769995,"coverage":0.9796871826122283},"by_load":{"0\u2013120":{"n":1514,"mae":1.4282126179589618,"bias":-1.0889497780851385,"mse":4.378980299664522,"rmse":2.0926013236315515,"r2":0.44854414589135394,"p95_absolute":3.550788181552001},"120\u2013140":{"n":3210,"mae":1.0621297937631184,"bias":-0.981470201890606,"mse":2.6345606612323778,"rmse":1.623132977063918,"r2":-0.4914690138780171,"p95_absolute":2.2882038322319},"140\u2013max":{"n":2660,"mae":0.7989974851010221,"bias":-0.7427441992800049,"mse":1.6171555438365726,"rmse":1.2716743072959258,"r2":-0.5296010453259983,"p95_absolute":1.8379774036049001}}},"NOX":{"n":7384,"mae":9.018099701264218,"bias":8.106544238724238,"mse":114.2604419684016,"rmse":10.689267606735346,"r2":0.07791246762506776,"p95_absolute":19.287273395417998,"reference_mae":9.018102041358162,"mae_delta":-2.340093944397381e-06,"relative_change_pct":-2.5948851911650195e-05,"state":"within rule","interval":{"calibration":2461,"test":4923,"radius":11.850488037033998,"coverage":0.5772902701604713},"by_load":{"0\u2013120":{"n":1514,"mae":7.813213003170335,"bias":6.055306572322396,"mse":87.37534094809705,"rmse":9.34747778537596,"r2":0.6689663921698423,"p95_absolute":17.062433770821002},"120\u2013140":{"n":3210,"mae":7.97111864943889,"bias":6.853582912182679,"mse":91.07096708210945,"rmse":9.54311097504946,"r2":-0.026860052044786586,"p95_absolute":16.331843258663007},"140\u2013max":{"n":2660,"mae":10.9673506927204,"bias":10.786085473735817,"mse":157.54700487431845,"rmse":12.551772977325491,"r2":-4.450363858954878,"p95_absolute":21.107273079903997}}}},"shift":{"window":7384,"minimum":50,"reference_years":[2011,2014],"reference_count":29342,"reference_sha256":"55fdb1acc25f05bd9c77aac285c424e9154ffb0dbf1bbadb56b69a1142231295","status":"available","attribution":"PSI uses training deciles with 0.5 added per bin. Saved scenarios may be selected or repeated. No failure probability or model error is inferred.","features":[{"feature":"AH","psi":1.330963,"observed":[1898,1251,1157,1118,976,615,235,101,30,3],"reference":[2935,2934,2934,2934,2933,2935,2933,2935,2934,2935],"cuts":[59.755900000000004,67.9538,73.9622,79.1204,83.228,86.6456,89.602,92.45880000000001,95.76089999999999]},{"feature":"TEY","psi":0.95319,"observed":[1076,392,602,1881,50,63,93,1529,1105,593],"reference":[2931,2938,2933,2926,2857,3006,2946,2933,2934,2938],"cuts":[110.63,118.90200000000002,128.72,133.19,133.75,134.23,134.97,147.75,156.73]},{"feature":"AFDP","psi":0.742856,"observed":[1365,1437,1069,692,501,350,957,781,226,6],"reference":[2935,2934,2934,2933,2934,2933,2936,2933,2935,2935],"cuts":[2.98921,3.3189400000000004,3.61333,3.8295,4.0118,4.159,4.34437,4.5609,5.06797]},{"feature":"DeltaT","psi":0.614436,"observed":[1314,244,1701,932,312,153,166,1328,889,345],"reference":[2934,2934,2931,2937,2931,2935,2935,2935,2935,2935],"cuts":[506.13,513.8100000000001,528.05,533.9499999999999,536.69,539.85,543.0299999999999,556.6499999999999,566.4000000000001]},{"feature":"TIT","psi":0.576827,"observed":[1325,236,1672,981,315,149,172,467,898,1169],"reference":[2916,2926,2923,2921,2920,2963,2970,2890,2130,3783],"cuts":[1055.8,1063.5,1077.9,1083.8,1086.6,1089.7,1092.7699999999998,1099.8,1100.0]},{"feature":"GTEP","psi":0.327999,"observed":[755,494,1145,669,461,257,197,1579,1104,723],"reference":[2932,2937,2934,2931,2935,2933,2937,2934,2934,2935],"cuts":[19.775,21.5194,23.766299999999998,24.458,25.079,25.52,26.0707,30.031800000000004,31.907800000000005]},{"feature":"CDP","psi":0.265601,"observed":[1029,443,1360,617,345,360,330,1182,1130,588],"reference":[2930,2937,2933,2930,2930,2939,2940,2933,2930,2940],"cuts":[10.522,11.041,11.736,11.872,11.968,12.087,12.241699999999998,13.182,13.734]},{"feature":"TAT","psi":0.264508,"observed":[327,682,1854,1020,598,445,517,439,567,935],"reference":[2934,2932,2937,2872,2819,2596,3287,2948,2977,3040],"cuts":[533.14,541.03,548.613,549.78,549.9,549.96,550.02,550.08,550.18]},{"feature":"AP","psi":0.078326,"observed":[386,682,721,520,585,698,805,973,862,1152],"reference":[2851,2958,2941,2844,2913,3006,2973,2892,3006,2958],"cuts":[1005.1,1007.6,1009.5,1011.0,1012.3,1013.8,1015.6,1017.8,1021.2]},{"feature":"AT","psi":0.017172,"observed":[1021,732,703,686,679,709,684,683,668,819],"reference":[2935,2934,2934,2933,2935,2934,2933,2935,2933,2936],"cuts":[8.04976,10.7672,13.142299999999999,15.453,17.887500000000003,20.1996,22.498,24.872800000000005,27.619]}]},"method":"2015 MAE reference. Review if batch MAE increases by over 20% with at least 50 distinct rows. This is a screening rule. Intervals use absolute residuals from the first third of the input order, tested on the remainder. Exchangeability and future coverage are not guaranteed.","source":"UCI 2015 replay"};
+/* Extracted by tools in monitor.py. Historical evidence and later labelled batches stay distinct. */
+function mountQuality(){
+ const card=document.createElement('article')
+ card.id='performanceAudit'
+ card.innerHTML='<div class="line"><h2>Model monitoring</h2><select id="qualityGas" aria-label="Emissions target"><option>CO</option><option>NOX</option></select></div>'+
+ '<p>Separate changes in sensor distributions from changes in prediction error. Error checks require both measured gases in mg/m³.</p>'+
+ (window.runService?'<div class="row"><label>Labelled CSV <input type="file" id="observed" accept=".csv"></label><button id="verifyObserved">Evaluate batch</button><button id="savedShift">Saved input drift</button></div><small>AT, AP, AH, AFDP, GTEP, TIT, TAT, TEY, CDP, CO and NOX. Up to 10,000 rows or 5 MB. The server discards this batch after scoring.</small>':'<p class="note">This is a replay of the held-out year. Run the Python API to evaluate your own labelled CSV or inspect saved scenario drift.</p>')+
+ '<div id="qualityMessage" role="status"></div><div id="qualityOutput"></div><div class="row"><button id="resetQuality">Show 2015 results</button><button id="downloadQuality">Export checks</button></div>'
+ $('stats').after(card)
+ let current=qualityReference,request=0
+ const number=x=>Number.isFinite(x)?(Math.abs(x)<.0005?0:x).toFixed(3):'—'
+ function render(){
+  const gas=$('qualityGas').value,r=current.results?.[gas],shift=current.shift||current
+  const table=(heads,rows)=>'<div class="tablewrap"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+  const group=r?Object.entries(r.by_load).filter(([,x])=>x.n):[]
+  $('qualityOutput').innerHTML='<h3>'+(current===qualityReference?'2015 replay':r?'Uploaded observations':'Saved scenarios')+' · '+(current.rows??current.window)+' rows</h3>'+
+    (r?'<div class="tiles">'+tile('MAE',number(r.mae))+tile('RMSE',number(r.rmse))+tile('Bias',number(r.bias))+tile('R²',number(r.r2))+'</div><p>2015 reference MAE '+number(r.reference_mae)+' · change '+number(r.relative_change_pct)+'% · '+r.state+'. Review threshold is a 20% increase with at least 50 unique rows.</p>'+
+    table(['Yield · MWh','Rows','MAE','RMSE','95th % absolute error'],group.map(([label,x])=>[label,x.n,number(x.mae),number(x.rmse),number(x.p95_absolute)]))+
+    (r.interval?'<p>Nominal 90% residual band ±'+number(r.interval.radius)+' mg/m³ · observed coverage '+(100*r.interval.coverage).toFixed(1)+'% over '+r.interval.test+' rows. Calibrated on the first '+r.interval.calibration+' rows in file order. Coverage can change under shift.</p>'+(r.interval.coverage<.9?'<p class="warnBand">Coverage fell below 90%. Recheck calibration on later measurements before using this band.</p>':''):'<p>At least 100 records are required for the interval check.</p>'):'')+
+    '<details><summary>Input shifts against 2011–2014 · PSI</summary><p>Population stability index compares frequency in training bins. Higher values indicate distribution change. Selected scenarios cannot estimate field failure risk.</p>'+
+    (shift.features.length?table(['Input','PSI'],shift.features.map(x=>[x.feature,number(x.psi)])):'Save 50 scenarios for the same model first.')+
+    '</details><p class="note">Model '+current.model.slice(0,16)+' · full digest and input bins in export</p>'
+ }
+ async function evaluate(saved){
+  const id=++request,output=$('qualityMessage'),file=$('observed').files[0]
+  if(!saved&&(!file||!file.size||file.size>5000000)){output.textContent='Select a nonempty CSV up to 5 MB.';return}
+  output.textContent='Calculating…'
+  try{
+   const res=await fetch(saved?'/monitoring/drift':'/monitoring/evaluate',saved?{}:{method:'POST',body:file,headers:{'Content-Type':'text/csv'}})
+   const result=await res.json()
+   if(id!==request)return
+   if(!res.ok)throw Error(typeof result.detail==='string'?result.detail:'Check file format and access.')
+   current=result;render();output.textContent='Check complete.'
+  }catch(e){if(id===request)output.textContent='Previous results retained. '+e.message}
+ }
+ $('qualityGas').onchange=render
+ $('resetQuality').onclick=()=>{request++;current=qualityReference;render();$('qualityMessage').textContent=''}
+ if(window.runService){
+  $('verifyObserved').onclick=()=>evaluate(false)
+  $('savedShift').onclick=()=>evaluate(true)
+  $('observed').onchange=()=>$('resetQuality').click()
+ }
+ $('downloadQuality').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}))
+  a.download='TurbineIQ-quality.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+ render()
+}

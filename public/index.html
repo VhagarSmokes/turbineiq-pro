@@ -12,6 +12,8 @@
 <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#twin">3D turbine</a><a href="#lab">Scenario lab</a><button onclick="toolsOpen()" id="toolbox">All tools</button></nav><div class="row actions"><button class="icon" title="Quick guide" aria-label="Quick guide" data-icon="help" onclick="$('guide').showModal()"></button><button onclick="location.hash='summary'" data-icon="export">Reports</button></div>
 </div></header>
 <main class="wrap">
+<div class="workstrip" role="navigation" aria-label="Engineer shortcuts"><a href="#overview">Overview</a><a href="#thermo">Brayton cycle</a><a href="#optimize">Pareto explorer</a><a href="#anomalies">Anomalies</a><a href="#report">Model scores</a><span id="modeLabel"></span></div>
+<dialog id="historyPanel"><div class="line"><h2>Scenario database</h2><button onclick="$('historyPanel').close()">Close</button></div><p id="runStatus" role="status"></p><div id="runRows"></div></dialog>
 <div id="crumbs"></div><div id="pending">Loading the recorded cases…</div>
 <section id="overview" hidden>
 <div class="hero">
@@ -45,8 +47,13 @@
 <div class="stack">
 <article><h2>Estimated emissions</h2><p>Compare your scenario with the original model estimates.</p>
 <div id="results" aria-live="polite"></div><div id="notice"></div>
-<div class="row labactions"><button onclick="downloadCSV()" data-icon="export" id="csv">Export CSV</button><button onclick="saveRun()" hidden id="save">Save run</button></div><small id="receipt"></small>
+<div class="row labactions"><button onclick="downloadCSV()" data-icon="export" id="csv">Export CSV</button><button onclick="saveRun()" hidden id="save">Save run</button><button hidden id="historyOpen">Run history</button></div><small id="receipt"></small>
 </article>
+<article><h2>What changed the estimate?</h2>
+<p>Compare your edits with the recorded case. Each change gets its average contribution over every possible order of edits.</p>
+<button id="explainEdit" onclick="scenarioBreakdown()">Explain changes</button>
+<div role="status" id="editAnalysis"></div>
+<details><summary>How this works</summary><p>Exact Shapley values use the selected case as the baseline. Inlet and outlet temperatures always update the derived temperature drop. The overview uses a separate training baseline. Sensor combinations may be unrealistic.</p></details></article>
 <article><h2>Energy economics</h2><p>What would the selected electricity output earn?</p>
 <div class="rates"><label>Tariff · ₹/kWh<input id="price" type="number" min="0" step=".1" value="5" oninput="update()"></label><label>Variable cost · ₹/kWh<input id="cost" type="number" min="0" step=".1" value="3.5" oninput="update()"></label></div>
 <div id="money"></div><small>Illustrative rates. Contribution margin excludes fixed costs, taxes and emissions charges.</small>
@@ -122,5 +129,6 @@
 <li><b>Try a change.</b> In Scenario lab, move the electricity output slider. Watch the estimates and revenue change. The new combination is hypothetical.</li>
 <li><b>Check the model report.</b> One good prediction can be misleading. Compare two models on all 7,384 test cases.</li></ol>
 <button class="primary" onclick="pick(57);$('guide').close();location.hash='overview';window.scrollTo(0,0)">Explore case 58</button></dialog>
-<script src="studio.js"></script><script src="thermo.js"></script><script src="twin.js"></script><script src="analysis.js"></script><script src="finance.js"></script><script src="plus.js"></script><script src="boot.js"></script>
+<script src="studio.js"></script><script src="thermo.js"></script><script src="power.js"></script><script src="twin.js"></script><script src="analysis.js"></script><script src="finance.js"></script><script src="plus.js"></script><script src="workspace.js"></script><script src="explain.js"></script><script src="quality.js"></script><script src="boot.js"></script>
+<script src="voice.bundle.js"></script>
 </body></html>

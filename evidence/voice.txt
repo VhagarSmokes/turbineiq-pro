@@ -1,0 +1,17 @@
+TurbineIQ 375 NOx in case 58 Case 58 in milligrams per cubic metre. Carbon monoxide predicted 
+TurbineIQ 375 Check anomalies Case 58. No detector flagged this case. Flags alone cannot diagno
+TurbineIQ 375 Cycle efficiency Air-standard Brayton example at a pressure ratio of 10.0 and turb
+TurbineIQ 375 Fuel flow Net electric power 99.97 megawatts, fuel 6.560 kilograms per seco
+TurbineIQ 375 Best pressure ratio Of 331 pressure ratios, 168 meet both constraints. The best grid 
+TurbineIQ 375 Model accuracy CO mean absolute error for XGBoost was 1.04 versus 1.31 for linea
+TurbineIQ 375 PASS client tools and local calculations
+TurbineIQ 1440 PASS simulated Vapi event flow, deduplication, controls and privacy
+TurbineIQ 1440 NOx in case 58 Case 58 in milligrams per cubic metre. Carbon monoxide predicted 
+TurbineIQ 1440 Check anomalies Case 58. No detector flagged this case. Flags alone cannot diagno
+TurbineIQ 1440 Cycle efficiency Air-standard Brayton example at a pressure ratio of 10.0 and turb
+TurbineIQ 1440 Fuel flow Net electric power 99.97 megawatts, fuel 6.560 kilograms per seco
+TurbineIQ 1440 Best pressure ratio Of 331 pressure ratios, 168 meet both constraints. The best grid 
+TurbineIQ 1440 Model accuracy CO mean absolute error for XGBoost was 1.04 versus 1.31 for linea
+TurbineIQ 1440 PASS client tools and local calculations
+TurbineIQ captured 1 requests Connection failed. Check microphone permission, key restrictions, assistant settings and credits.
+TurbineIQ PASS bundled Vapi SDK, local rejection, microphone release

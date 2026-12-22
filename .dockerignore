@@ -1,4 +1,5 @@
 *
+!setup_assets.py
 !app.py
 !test.py
 !requirements.txt

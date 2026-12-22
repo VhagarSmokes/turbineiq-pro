@@ -1,0 +1,31 @@
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Passed sqlite API, DB, engineering, workbook, upload, validation and 100 dual-output predictions + SHAP.
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+API-key rejection and acceptance plus documentation HTML passed
+Brayton checks passed
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> workspace-ui@1.0.0 test
+> node --experimental-strip-types test.mjs
+
+7 finance assertions passed
+CO | 7384 test rows | reference MAE 1.0424 | CV winner Optuna XGB
+NOX | 7384 test rows | reference MAE 9.0181 | CV winner Optuna XGB
+Study audit passed
+test_changed_manifest_rejected (test_protocol.ProtocolTests.test_changed_manifest_rejected) ... ok
+test_frozen_parameters (test_protocol.ProtocolTests.test_frozen_parameters) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+OK
+waiting for server to start.... done
+server started
+postgres (PostgreSQL) 16.2
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Passed postgresql API, DB, engineering, workbook, upload, validation and 100 dual-output predictions + SHAP.
+waiting for server to shut down.... done
+server stopped

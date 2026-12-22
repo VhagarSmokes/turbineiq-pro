@@ -1,1 +1,6 @@
-{"outputDirectory":"public"}
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "python3 setup_assets.py",
+  "outputDirectory": "public"
+}

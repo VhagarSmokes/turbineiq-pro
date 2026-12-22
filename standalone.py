@@ -14,4 +14,4 @@ def inline(m):
     js=js.replace("Array.from({length:6},(_,i)=>'assets/stage'+i+'.webp')",json.dumps([uri('assets/stage%d.webp'%i,'image/webp') for i in range(6)]))
  return '<script>'+js.replace('</script','<\\/script')+'</script>'
 s=re.sub(r'<script src="(.*?)"></script>',inline,s)
-(p.parent/'offline.html').write_text(s+'<!-- '+read('NOTICE.txt')+'\n'+''.join(f.read_text() for f in (p/'assets').glob('*LICENSE*'))+' -->',encoding='utf8')
+(p.parent/'offline.html').write_text(s+'<!-- '+read('NOTICE.txt')+'\n'+''.join(f.read_text() for f in sorted((p/'assets').glob('*LICENSE*')))+' -->',encoding='utf8')
