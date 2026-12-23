@@ -1,27 +1,31 @@
 # TurbineIQ Pro
 
-[Explore the gas turbine dashboard](https://turbineiq-mg-2a7e6.fluffypaver5.chatgpt.site)
+**[Open TurbineIQ Pro ↗](https://turbineiq-pro.vercel.app)** · [How it works](docs/methods.md) · [Tests](docs/testing.md)
 
-Which sensor explains a change in predicted emissions? Open **Scenario lab**, choose case 58, change two readings and select **Explain changes**. The contributions describe the model’s prediction. They do not establish what would happen if an operator changed the machine.
+Explore how a gas turbine’s operating conditions relate to carbon monoxide and nitrogen oxide emissions using nine sensor readings.
 
-![Sensor contributions in Scenario lab](https://turbineiq-mg-2a7e6.fluffypaver5.chatgpt.site/walkthrough.png)
+![TurbineIQ Pro dashboard](docs/turbineiq.png)
 
-## Where the simpler model wins
+## A different winner for each gas
 
-Mean absolute error on 7,384 held-out observations, lower is better.
+Mean absolute error in mg/m³ on 7,384 held-out observations.
 
-| Exhaust gas | Linear regression | XGBoost |
+| Gas | Linear regression | XGBoost |
 | --- | ---: | ---: |
 | CO | 1.309 | **1.042** |
 | NOx | **7.641** | 9.018 |
 
-The ranking reverses for NOx. Open **Model scores** to check how the errors vary with electricity output.
+XGBoost reduced CO error, but linear regression did better on NOx. The **Model scores** view breaks the errors down by electricity output.
 
-Data from the [UCI Gas Turbine CO and NOx Emission Data Set](https://doi.org/10.24432/C5WC95), CC BY 4.0.
+## Reproduce case 58
+
+The recorded CO concentration is **4.50 mg/m³**. The model predicts **4.52 mg/m³**. In **Scenario lab**, change turbine inlet temperature and electricity output, then select **Explain changes**. The two contributions should add up to the change in prediction. They describe the fitted model, not a safe operating adjustment.
+
+[UCI Gas Turbine CO and NOx Emission Data Set](https://doi.org/10.24432/C5WC95) · CC BY 4.0
 
 ## Run locally
 
-On Windows, double-click `start-api.cmd` to use Python 3.15 if installed. The automated test suite uses Python 3.12. For manual setup, activate a virtual environment. From the repository root, run
+On Windows, run `start-api.cmd` with Python 3.15 or 3.12. From a Python 3.12 virtual environment, run
 
 ```sh
 python setup_assets.py
@@ -29,8 +33,6 @@ python -m pip install -r requirements.txt
 python -m uvicorn app:app --port 8000
 ```
 
-The setup script verifies a [versioned asset pack](https://turbineiq-mg-2a7e6.fluffypaver5.chatgpt.site/assets-b09cc8d5bd.zip) with SHA-256. For an offline install, pass the downloaded ZIP path to the script.
+Open http://127.0.0.1:8000.
 
-Open http://127.0.0.1:8000. The public demo runs in the browser. The local service is for workflows that need a backend. Vapi calls are optional.
-
-[Implementation notes](ENGINEERING.md) · [Checks](VALIDATION.md) · [Voice setup](VOICE.md) · [Deployment](DEPLOY.md)
+[Voice setup](docs/voice.md) · [Deployment](docs/deployment.md)

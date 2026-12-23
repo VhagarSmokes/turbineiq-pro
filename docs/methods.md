@@ -1,8 +1,6 @@
-# TurbineIQ Pro · Technical field guide
+# Emissions modelling
 
-[Installation and architecture](README.md) · [Tests](VALIDATION.md) · [Voice and physics](VOICE.md) · [Interview questions](GENESIS.md)
-
-## Demonstrate an edited case
+## Sensor contributions
 
 Choose a recorded case in Overview. In Scenario lab change turbine inlet temperature and electricity output. Choose **Explain changes**, then export contributions. The browser evaluates every subset of changed sensor values using the original case as reference. Two edited inputs require four combinations per gas. At most nine measured inputs change, so a full calculation needs 512 combinations per gas. The temperature difference is always recomputed. Marginal changes are weighted by the proportion of input permutations in which that subset appears before the input of interest. The sum plus the original estimate must reproduce the edited estimate within 1e-7 mg/m³. Invalid intermediate combinations abort the calculation.
 
@@ -73,11 +71,3 @@ erDiagram
 
 The registry in private/registry uses SQLite. Scenario persistence uses SQLAlchemy and Alembic with SQLite or DATABASE_URL for PostgreSQL. The digest is a logical link across stores. Back up both. The optional TURBINEIQ_API_KEY requires a trusted gateway to inject X-API-Key for browser calls. Avoid embedding it in public assets.
 
-## Interview notes
-
-- **What would you optimize?** The pressure-ratio grid has one variable and 331 points. Exhaust and power bounds can be reviewed directly. A gradient optimizer is unnecessary for this sweep. Differential evolution would need more coupled variables and a credible objective. Bayesian tuning belongs to the model study. The Pareto view exposes trade-offs among observed samples.
-- **Which model would you deploy?** Retain model identity for reproducibility. Linear regression scored better on NOx in 2015. Confirm calibration and performance on a new time period before promotion. The data lack timestamped failure, vibration and maintenance labels.
-- **What limits throughput?** Batch scoring and on-demand explanations are CPU work. Use larger offline batches with isolation and job monitoring for a fleet. The small local registry avoids a hosted tracking service. For team promotion, add artifact access controls and an approval trail.
-- **Resume line.** Reproduced a time-split emissions benchmark over 7,384 held-out records, implemented operating-range monitoring and built a scenario explainer that reconciles predictions across up to 512 input combinations.
-
-[Model metrics](evidence/quality.json) · [Physics checks](evidence/physics.txt) · [Browser and database checks](evidence/web.txt)
