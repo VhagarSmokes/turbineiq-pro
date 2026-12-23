@@ -1,36 +1,26 @@
-"""Install versioned model and browser assets. Run before the first local start."""
+"""Restore the checked-in browser assets and verify model files."""
 import hashlib
-import io
-import sys
 import zipfile
 from pathlib import Path
-from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
-DIGEST = "b09cc8d5bd8e349d7519c1f4182567e43be9f75045ef9c34f0fa3570863a012f"
-URL = "https://turbineiq-mg-2a7e6.fluffypaver5.chatgpt.site/assets-b09cc8d5bd.zip"
+VENDOR = ROOT / "vendor"
+PACKS = {
+    "app.zip": "9ba70d122ebd94931e96c49c12e3428dd7d9b79e551fb628bd56dbc08c842953"
+}
 
 
 def install():
-    if len(sys.argv) > 1:
-        data = Path(sys.argv[1]).read_bytes()
-    else:
-        print("Fetching", URL)
-        with urlopen(URL, timeout=120) as response:
-            data = response.read(32 * 1024 * 1024)
-    if hashlib.sha256(data).hexdigest() != DIGEST:
-        raise SystemExit("Asset checksum failed. No files were written.")
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        for name in archive.namelist():
-            target = (ROOT / name).resolve()
-            target.relative_to(ROOT)
-            content = archive.read(name)
-            if target.exists() and target.read_bytes() != content:
-                raise SystemExit(f"Move your modified file aside before installing: {name}")
-        for name in archive.namelist():
-            if not (ROOT / name).exists():
-                archive.extract(name, ROOT)
-    print("Assets verified.")
+    for name, digest in PACKS.items():
+        path = VENDOR / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Checksum mismatch for {name}")
+        with zipfile.ZipFile(path) as archive:
+            for item in archive.namelist():
+                target = (ROOT / item).resolve()
+                target.relative_to(ROOT)
+                if not target.exists():
+                    archive.extract(item, ROOT)
 
 
 if __name__ == "__main__":

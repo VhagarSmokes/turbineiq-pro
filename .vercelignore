@@ -3,3 +3,5 @@
 !public/
 !public/**
 !setup_assets.py
+!vendor/
+!vendor/**

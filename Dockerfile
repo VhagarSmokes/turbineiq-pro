@@ -7,6 +7,7 @@ COPY app.py test.py ./
 COPY backend backend
 COPY migrations migrations
 COPY public public
+COPY vendor vendor
 COPY setup_assets.py .
 RUN python setup_assets.py
 USER tiq
